@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <title>Latihan Soal Pramuka - Isian</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background: #e9f5e9;
+      padding: 20px;
+    }
+    h2 { text-align: center; }
+    .soal {
+      background: #fff;
+      padding: 15px;
+      margin-bottom: 10px;
+      border-radius: 8px;
+    }
+    input {
+      width: 100%;
+      padding: 8px;
+      margin-top: 5px;
+    }
+    button {
+      width: 100%;
+      padding: 12px;
+      font-size: 16px;
+      background: #2e7d32;
+      color: white;
+      border: none;
+      border-radius: 8px;
+    }
+    #hasil {
+      text-align: center;
+      font-weight: bold;
+      margin-top: 15px;
+    }
+  </style>
+</head>
+<body>
+
+<h2>Latihan Soal Pramuka (Isian)</h2>
+<div id="quiz"></div>
+<button onclick="cekJawaban()">Cek Jawaban</button>
+<div id="hasil"></div>
+
+<script>
+const soal = [
+  ["Kepanjangan Pramuka adalah?", "praja muda karana"],
+  ["Pendiri Gerakan Pramuka dunia?", "robert stephenson smyth baden-powell"],
+  ["Negara asal Pramuka?", "inggris"],
+  ["Buku karya Baden-Powell?", "scouting for boys"],
+  ["Tahun terbit Scouting for Boys?", "1908"],
+  ["Bapak Pramuka Indonesia?", "sri sultan hamengkubuwono ix"],
+  ["Tanggal berdiri Pramuka Indonesia?", "14 agustus 1961"],
+  ["Lambang Gerakan Pramuka?", "tunas kelapa"],
+  ["Tingkatan Pramuka SD?", "siaga"],
+  ["Semboyan Pramuka?", "siap"]
+];
+
+const quiz = document.getElementById("quiz");
+
+soal.forEach((s, i) => {
+  quiz.innerHTML += `
+    <div class="soal">
+      <p>${i + 1}. ${s[0]}</p>
+      <input type="text" id="j${i}">
+    </div>
+  `;
+});
+
+function cekJawaban() {
+  let skor = 0;
+  soal.forEach((s, i) => {
+    const jawab = document.getElementById("j" + i).value.toLowerCase().trim();
+    if (jawab === s[1]) skor++;
+  });
+  document.getElementById("hasil").innerText =
+    "Skor kamu: " + skor + " / " + soal.length;
+}
+</script>
+
+</body>
+</html>
